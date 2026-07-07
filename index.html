@@ -33,11 +33,20 @@
             --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
         }
 
-        /* Basic Reset & Base Styles */
+        /* Basic Reset, Premium Non-Selectable Text & No Outline */
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            user-select: none; /* Prevents text selection across the website */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            -webkit-tap-highlight-color: transparent; /* Removes cheap blue mobile tap highlights */
+        }
+
+        *:focus {
+            outline: none !important; /* Removes blue outlines on buttons and links */
         }
 
         html {
@@ -98,13 +107,17 @@
             font-size: 1.25rem;
             color: var(--text-primary);
             text-decoration: none;
-            gap: 8px;
+            gap: 6px;
             white-space: nowrap;
         }
 
-        .logo svg {
-            fill: var(--primary-color);
+        /* Premium Verification Badge Style */
+        .verify-badge {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
             flex-shrink: 0;
+            vertical-align: middle;
         }
 
         .nav-links {
@@ -309,7 +322,7 @@
             animation: float 6s ease-in-out infinite;
         }
 
-        /* Completely round static window crop mask */
+        /* Enlarged completely round static window crop mask */
         .circle-window {
             position: absolute;
             bottom: 0;
@@ -334,7 +347,7 @@
             z-index: 1;
         }
 
-        /* Portrait positioned safely low to hide cut boundaries completely */
+        /* Portrait positioning lowered to hide cut boundaries completely */
         .avatar-img {
             position: absolute;
             bottom: -28px; /* Lowered further to guarantee no corner peeking */
@@ -642,12 +655,13 @@
             overflow: hidden;
         }
 
+        /* Skill bar dynamic fills */
         .skill-bar-fill {
             height: 100%;
             background-color: var(--primary-color);
             border-radius: 3px;
-            width: 0;
-            transition: width 1.2s ease-out;
+            width: 0; /* JS handles this on page-scroll */
+            transition: width 1.5s cubic-bezier(0.1, 1, 0.1, 1);
         }
 
         /* Contact Section */
@@ -879,11 +893,10 @@
     <!-- Navigation Header -->
     <header id="header">
         <div class="container nav-wrapper">
+            <!-- Brand Logo with Verification Badge placed right after your name -->
             <a href="#" class="logo" aria-label="Maruf Khan Portfolio Homepage">
-                <svg width="24" height="24" viewBox="0 0 24 24">
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
-                </svg>
                 Maruf Khan
+                <img src="badge.png" alt="Verified Badge" class="verify-badge">
             </a>
             
             <nav>
@@ -1109,19 +1122,19 @@
                         <div class="skill-item">
                             <div class="skill-header">
                                 <span>Python</span>
-                                <span>90%</span>
+                                <span class="skill-percent">90%</span>
                             </div>
                             <div class="skill-bar-container">
-                                <div class="skill-bar-fill" data-progress="90%"></div>
+                                <div class="skill-bar-fill"></div>
                             </div>
                         </div>
                         <div class="skill-item">
                             <div class="skill-header">
                                 <span>SQL</span>
-                                <span>75%</span>
+                                <span class="skill-percent">75%</span>
                             </div>
                             <div class="skill-bar-container">
-                                <div class="skill-bar-fill" data-progress="75%"></div>
+                                <div class="skill-bar-fill"></div>
                             </div>
                         </div>
                     </div>
@@ -1134,19 +1147,19 @@
                         <div class="skill-item">
                             <div class="skill-header">
                                 <span>Pandas & NumPy</span>
-                                <span>85%</span>
+                                <span class="skill-percent">85%</span>
                             </div>
                             <div class="skill-bar-container">
-                                <div class="skill-bar-fill" data-progress="85%"></div>
+                                <div class="skill-bar-fill"></div>
                             </div>
                         </div>
                         <div class="skill-item">
                             <div class="skill-header">
                                 <span>Matplotlib</span>
-                                <span>80%</span>
+                                <span class="skill-percent">80%</span>
                             </div>
                             <div class="skill-bar-container">
-                                <div class="skill-bar-fill" data-progress="80%"></div>
+                                <div class="skill-bar-fill"></div>
                             </div>
                         </div>
                     </div>
@@ -1159,19 +1172,19 @@
                         <div class="skill-item">
                             <div class="skill-header">
                                 <span>Scikit-Learn</span>
-                                <span>70%</span>
+                                <span class="skill-percent">70%</span>
                             </div>
                             <div class="skill-bar-container">
-                                <div class="skill-bar-fill" data-progress="70%"></div>
+                                <div class="skill-bar-fill"></div>
                             </div>
                         </div>
                         <div class="skill-item">
                             <div class="skill-header">
                                 <span>TensorFlow</span>
-                                <span>65%</span>
+                                <span class="skill-percent">65%</span>
                             </div>
                             <div class="skill-bar-container">
-                                <div class="skill-bar-fill" data-progress="65%"></div>
+                                <div class="skill-bar-fill"></div>
                             </div>
                         </div>
                     </div>
@@ -1232,9 +1245,8 @@
                     <a href="https://wa.me/8801817975187" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp Contact">
                         <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.864-9.858.002-2.634-1.013-5.11-2.861-6.961-1.848-1.85-4.321-2.867-6.953-2.869-5.438 0-9.862 4.422-9.866 9.86-.001 1.761.461 3.478 1.336 5.01l-.988 3.605 3.684-.966zm11.511-4.88c-.28-.141-1.657-.818-1.913-.911-.257-.093-.443-.14-.63.14-.187.281-.724.911-.887 1.097-.164.186-.328.21-.608.069-.28-.14-1.184-.437-2.257-1.396-.835-.744-1.4-1.661-1.564-1.942-.164-.282-.017-.434.123-.574.127-.127.28-.328.421-.492.14-.164.187-.281.281-.469.093-.187.046-.351-.023-.492-.069-.141-.63-1.518-.863-2.08-.227-.547-.457-.473-.63-.482-.163-.008-.351-.01-.539-.01-.187 0-.491.07-.749.351-.257.281-.981.959-.981 2.338 0 1.379 1.005 2.71 1.145 2.897.141.187 1.979 3.022 4.794 4.234.67.288 1.192.46 1.6.591.673.214 1.285.184 1.769.111.54-.082 1.657-.677 1.89-1.333.233-.656.233-1.218.163-1.333-.07-.115-.28-.186-.56-.327z"/>
-                            </svg>
-                        </div>
-                    </div>
+                        </svg>
+                    </a>
                 </div>
             </div>
         </div>
@@ -1327,7 +1339,16 @@
             }
         }
 
-        // 6. Intersection Observer for Scroll Animations
+        // 6. Dynamic Progress Bar Logic
+        function animateSkillBars() {
+            document.querySelectorAll('.skill-item').forEach(item => {
+                const percentText = item.querySelector('.skill-percent').textContent; // e.g. "90%"
+                const barFill = item.querySelector('.skill-bar-fill');
+                barFill.style.width = percentText; // Dynamically sets width matching your HTML text
+            });
+        }
+
+        // 7. Intersection Observer for Scroll Animations
         const observerOptions = {
             threshold: 0.1,
             rootMargin: '0px 0px -50px 0px'
@@ -1338,7 +1359,7 @@
                 if (entry.isIntersecting) {
                     entry.target.classList.add('active');
                     if (entry.target.id === 'skills') {
-                        animateSkillBars();
+                        animateSkillBars(); // Triggers smooth sliding progress fill-ups
                     }
                     observer.unobserve(entry.target);
                 }
@@ -1346,13 +1367,6 @@
         }, observerOptions);
 
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-        function animateSkillBars() {
-            document.querySelectorAll('.skill-bar-fill').forEach(bar => {
-                const targetWidth = bar.getAttribute('data-progress');
-                bar.style.width = targetWidth;
-            });
-        }
     </script>
 </body>
-                        </html>
+    </html>
